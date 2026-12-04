@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 산타 포즈 챌린지: 게임(HTML)을 앱 안에서 오프라인으로 실행하는 화면.
+ * 카메라 게임 모음(산타 포즈 챌린지, 표정 한판): 게임(HTML)을 앱 안에서 오프라인으로 실행하는 화면.
  * 게임 파일은 assets/www 에 들어 있고, https://appassets.androidplatform.net/ 주소로 열어
  * 카메라(getUserMedia)가 동작하는 보안 출처로 취급되게 한다.
  */
@@ -153,6 +153,10 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        if (web.canGoBack()) {
+            web.goBack();
+            return;
+        }
         long now = System.currentTimeMillis();
         if (now - lastBack < 2000) {
             super.onBackPressed();

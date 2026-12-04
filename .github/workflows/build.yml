@@ -36,6 +36,8 @@ jobs:
           cp /tmp/mp/package/wasm/vision_wasm_internal.js /tmp/mp/package/wasm/vision_wasm_internal.wasm $WWW/mp/wasm/
           curl -fL -o $WWW/models/pose_landmarker_full.task \
             https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
+          curl -fL -o $WWW/models/face_landmarker.task \
+            https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
           curl -fL -o $WWW/fonts/Jua-Regular.ttf https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf || echo "font download skipped"
           ls -laR $WWW
 
@@ -47,17 +49,17 @@ jobs:
         run: gradle assembleDebug --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk santa-pose-challenge.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk camera-games.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: santa-pose-challenge
-          path: santa-pose-challenge.apk
+          name: camera-games
+          path: camera-games.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: 산타 포즈 챌린지 v1.0.${{ github.run_number }}
-          body: 갤럭시 탭에서 아래 santa-pose-challenge.apk 를 눌러 내려받아 설치하세요.
-          files: santa-pose-challenge.apk
+          tag_name: v1.1.${{ github.run_number }}
+          name: 카메라 게임 v1.1.${{ github.run_number }}
+          body: 갤럭시 탭에서 아래 camera-games.apk 를 눌러 내려받아 설치하세요. (산타 포즈 챌린지 + 표정 한판)
+          files: camera-games.apk
