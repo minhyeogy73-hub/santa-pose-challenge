@@ -36,7 +36,7 @@ const part=(o,p,extra)=>{o.traverse(m=>{if(m.isMesh){m.userData.part=p;if(extra)
 const interact=[];function tag(o,id){o.traverse(m=>{if(m.isMesh)m.userData.id=id});interact.push(o);return o}
 
 /* ---------- 소리 ---------- */
-let ac=null,soundOn=true;
+let ac=null,soundOn=true,lookInv=false;try{lookInv=localStorage.getItem('esc-look-invert')==='1'}catch(e){}
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch(e){}}
 function tone(f,d,type='sine',v=.12,w=0){if(!ac||!soundOn)return;const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,v=.1,hp=800,w=0){if(!ac||!soundOn)return;const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+w)}
@@ -209,6 +209,8 @@ function renderHints(){const L=$('hintList');L.innerHTML='';['fuse','cab','door'
     if(lv<3){const b=document.createElement('button');b.className='btn gold';b.textContent=lv?'다음 힌트 보기':'힌트 보기';b.addEventListener('click',()=>{S.hintLv[k]++;S.hints++;save();renderHints()});d.appendChild(b)}}L.appendChild(d)})}
 $('hintBtn').addEventListener('click',()=>{audio();renderHints();openM('hints')});
 $('menuBtn').addEventListener('click',()=>openM('menu'));
+const lookLabel=()=>$('lookBtn').textContent='화면 돌리기: '+(lookInv?'반대 방향':'기본');lookLabel();
+$('lookBtn').addEventListener('click',()=>{lookInv=!lookInv;try{localStorage.setItem('esc-look-invert',lookInv?'1':'0')}catch(e){}lookLabel()});
 $('sndBtn').addEventListener('click',()=>{soundOn=!soundOn;$('sndBtn').textContent=soundOn?'소리 끄기':'소리 켜기'});
 $('restartBtn').addEventListener('click',()=>{try{localStorage.removeItem(SAVE)}catch(e){}location.reload()});
 
@@ -224,7 +226,7 @@ let doorOpenT=0;
 /* ---------- 입력 ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 canvas.addEventListener('pointerdown',e=>{audio();if(modalOpen())return;down={x:e.clientX,y:e.clientY,t:performance.now(),yaw,pitch,moved:false};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
-canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>8)down.moved=true;if(down.moved&&!focus){if(tgt&&tgt.yaw!=null){if(tgt.pos){tgt.yaw=null;tgt.pitch=null}else tgt=null}yaw=down.yaw+dx*.0045;pitch=Math.max(-1.1,Math.min(.9,down.pitch+dy*.0045))}});
+canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>8)down.moved=true;if(down.moved&&!focus){if(tgt&&tgt.yaw!=null){if(tgt.pos){tgt.yaw=null;tgt.pitch=null}else tgt=null}const k=.0045*(lookInv?-1:1);yaw=down.yaw-dx*k;pitch=Math.max(-1.1,Math.min(.9,down.pitch-dy*k))}});
 canvas.addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;if(d.moved||performance.now()-d.t>600)return;tap(e.clientX,e.clientY)});
 function tap(x,y){if(modalOpen()||S.done)return;ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
   const hits=ray.intersectObjects(room.children,true).filter(h=>h.object.isMesh&&visibleChain(h.object));if(!hits.length)return;const h=hits[0],o=h.object,u=o.userData;
