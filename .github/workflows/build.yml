@@ -63,5 +63,5 @@ jobs:
         with:
           tag_name: v1.2.${{ github.run_number }}
           name: 카메라 게임 v1.2.${{ github.run_number }}
-          body: 갤럭시 탭에서 아래 camera-games.apk 를 눌러 내려받아 설치하세요. (산타 포즈 챌린지 + 표정 한판: 웃음 참기, 표정 따라하기, 이심전심). 이전 v1.1 위에 바로 업데이트됩니다.
+          body: '갤럭시 탭에서 아래 camera-games.apk 를 눌러 내려받아 설치하세요. (산타 포즈 챌린지 + 표정 한판: 웃음 참기, 표정 따라하기, 이심전심). 이전 v1.1 위에 바로 업데이트됩니다.'
           files: camera-games.apk
