@@ -38,6 +38,8 @@ jobs:
             https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
           curl -fL -o $WWW/models/face_landmarker.task \
             https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          curl -fL -o $WWW/models/hand_landmarker.task \
+            https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
           curl -fL -o $WWW/fonts/Jua-Regular.ttf https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf || echo "font download skipped"
           ls -laR $WWW
 
@@ -59,7 +61,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          name: 카메라 게임 v1.1.${{ github.run_number }}
-          body: 갤럭시 탭에서 아래 camera-games.apk 를 눌러 내려받아 설치하세요. (산타 포즈 챌린지 + 표정 한판)
+          tag_name: v1.2.${{ github.run_number }}
+          name: 카메라 게임 v1.2.${{ github.run_number }}
+          body: 갤럭시 탭에서 아래 camera-games.apk 를 눌러 내려받아 설치하세요. (산타 포즈 챌린지 + 표정 한판: 웃음 참기, 표정 따라하기, 이심전심). 이전 v1.1 위에 바로 업데이트됩니다.
           files: camera-games.apk
